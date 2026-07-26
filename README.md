@@ -2,7 +2,7 @@
 
 Computational experiments for the paper:
 
-> **Negative Knowledge and Observer-Relative Information: Recovering Shannon Mutual Information as a Special Case**
+> **The Epistemic State of an Observer: Negative Knowledge and Recovery from Wrong Internal Models**
 > Evan Ye (Independent Researcher)
 
 This repository contains the Python scripts that generate every figure in the paper. The experiments on synthetic Markov chains (`exp1`–`exp6`) compute all quantities **exactly** — no sampling, no random seed, no external data — so they reproduce bit-for-bit. `exp7_bigram.py` validates the framework on real text (letter bigrams from a public-domain book downloaded at run time), and `fig1_framework_overview.py` draws the schematic overview figure.
@@ -22,6 +22,9 @@ This repository contains the Python scripts that generate every figure in the pa
 | `exp5b_scaling_law.py`         | Recovery scaling law `n* = α·c` and its numerical verification |
 | `exp6_phase_diagram.py`        | Knowledge phase diagram in a coarse-grained double-well potential |
 | `exp7_bigram.py`               | Empirical validation on natural-language letter bigrams (real data) |
+| `exp8_am_vs_crossentropy.py`   | `A_M` versus log-loss along a recovery trajectory: what the observer-relative baseline adds over cross-entropy |
+| `fig_epistemic_states.py`      | Schematic of the three epistemic states (knowledge / ignorance / negative knowledge) |
+| `fig_epistemic_profile.py`     | The epistemic state as a profile: two observers with identical average `A_M` (hence identical cross-entropy) but different state-resolved `A_M(i)`, one with localized negative knowledge |
 
 ## Key quantities (notation matches the paper)
 
@@ -62,6 +65,9 @@ python exp5_bayesian_recovery.py
 python exp5b_scaling_law.py
 python exp6_phase_diagram.py
 python exp7_bigram.py   # downloads a public-domain text at run time
+python exp8_am_vs_crossentropy.py
+python fig_epistemic_states.py
+python fig_epistemic_profile.py
 ```
 
 To regenerate all figures at once:
@@ -85,8 +91,8 @@ If you use this code, please cite the paper:
 
 ```bibtex
 @article{ye_ori,
-  title   = {Negative Knowledge and Observer-Relative Information:
-             Recovering Shannon Mutual Information as a Special Case},
+  title   = {The Epistemic State of an Observer: Negative Knowledge
+             and Recovery from Wrong Internal Models},
   author  = {Ye, Evan},
   year    = {2026},
   note    = {arXiv:XXXX.XXXXX}

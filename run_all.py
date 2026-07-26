@@ -11,6 +11,8 @@ import subprocess
 import sys
 
 SCRIPTS = [
+    "fig_epistemic_states.py",
+    "fig_epistemic_profile.py",
     "fig1_framework_overview.py",
     "exp1_observer_spectrum.py",
     "exp2_negative_knowledge.py",
@@ -20,6 +22,7 @@ SCRIPTS = [
     "exp5b_scaling_law.py",
     "exp6_phase_diagram.py",
     "exp7_bigram.py",
+    "exp8_am_vs_crossentropy.py",
 ]
 
 env = dict(os.environ)
