@@ -1,13 +1,14 @@
 """
 Experiment 6: Knowledge Phase Diagram in a Physical System
 ==============================================================
-粗粒化双势阱：3 状态 {Left well, Barrier, Right well}
-所有状态之间都可以转移（密集转移矩阵）。
+Coarse-grained double well: 3 states {Left well, Barrier, Right well},
+with transitions allowed between all states (dense transition matrix).
 
-真实系统：粒子偏好右阱（右阱更深）
-观察者信念：可能认为左阱更深（信念偏差 delta）
+True system: the particle prefers the right well (right well is deeper).
+Observer belief: may think the left well is deeper (belief bias delta).
 
-少状态 + 密集矩阵 = 拓扑优势消失 → 方向性错误可以导致负知识。
+Few states + dense matrix = no topological advantage -> a directional
+error can produce negative knowledge.
 """
 
 import numpy as np

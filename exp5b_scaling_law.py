@@ -1,12 +1,13 @@
 """
-Verification: n* = α · c(P_M^(0), T)
-======================================
-验证恢复时间 n* 精确正比于先验强度 α，
-比例系数 c 只依赖初始错误形状，不依赖 α。
+Verification: n* = alpha * c(P_M^(0), T)
+========================================
+Verify that the recovery time n* is exactly proportional to prior
+strength alpha, with a proportionality constant c that depends only on
+the shape of the initial error, not on alpha.
 
-1. 扫描多个 α 值，测量 n*，验证 n*/α = const
-2. 数值求解超越方程 (*) 得到 c_theory
-3. 对比 c_theory 和 c_measured = n*/α
+1. Sweep several alpha values, measure n*, check n*/alpha = const.
+2. Numerically solve the transcendental equation (*) for c_theory.
+3. Compare c_theory against c_measured = n*/alpha.
 """
 
 import numpy as np
