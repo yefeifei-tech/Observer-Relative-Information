@@ -14,6 +14,8 @@ SCRIPTS = [
     "fig_epistemic_states.py",
     "fig_epistemic_profile.py",
     "fig1_framework_overview.py",
+    "fig_decomposition_axis.py",
+    "fig_rc_tradeoff.py",
     "exp1_observer_spectrum.py",
     "exp2_negative_knowledge.py",
     "exp3_constraint_discovery.py",

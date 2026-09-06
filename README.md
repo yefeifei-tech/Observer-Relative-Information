@@ -25,6 +25,8 @@ This repository contains the Python scripts that generate every figure in the pa
 | `exp8_am_vs_crossentropy.py`   | `A_M` versus log-loss along a recovery trajectory: what the observer-relative baseline adds over cross-entropy |
 | `fig_epistemic_states.py`      | Schematic of the three epistemic states (knowledge / ignorance / negative knowledge) |
 | `fig_epistemic_profile.py`     | The epistemic state as a profile: two observers with identical average `A_M` (hence identical cross-entropy) but different state-resolved `A_M(i)`, one with localized negative knowledge |
+| `fig_decomposition_axis.py`    | Triple decomposition on the cross-entropy axis (`R_C` / `H_cross` / `H(Y)`): `I_ORI`, `A_M`, `I_Shannon` as three visible segments |
+| `fig_rc_tradeoff.py`           | The `R_C` trade-off: attainable advantage bounded above by `H(Y) - R_C`, attainable error unbounded below for every `R_C` |
 
 ## Key quantities (notation matches the paper)
 
