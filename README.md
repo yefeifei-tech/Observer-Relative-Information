@@ -5,7 +5,7 @@ Computational experiments for the paper:
 > **The Epistemic State of an Observer: Negative Knowledge and Recovery from Wrong Internal Models**
 > Evan Ye (Independent Researcher)
 
-This repository contains the Python scripts that generate every figure in the paper. The experiments on synthetic Markov chains (`exp1`–`exp6`) compute all quantities **exactly** — no sampling, no random seed, no external data — so they reproduce bit-for-bit. `exp7_bigram.py` validates the framework on real text (letter bigrams from a public-domain book downloaded at run time), and `fig1_framework_overview.py` draws the schematic overview figure.
+This repository contains the Python scripts that generate every figure in the paper. The experiments on synthetic Markov chains (`exp1`–`exp6`) compute all quantities **exactly** — no sampling, no random seed, no external data — so they reproduce bit-for-bit. `exp7_bigram.py` validates the framework on real text (letter bigrams from a public-domain book downloaded at run time), and `fig1_framework_overview.py` draws the schematic overview figure. `exp9_sgd_recovery.py` is the one **stochastic** experiment: it checks that the recovery scaling law survives a non-Bayesian gradient (SGD) learner, so it is seeded and averaged over seeds rather than exact.
 
 > Figure numbering differs between manuscript versions of this work, so the scripts below are listed by topic rather than by a fixed figure number.
 
@@ -23,6 +23,7 @@ This repository contains the Python scripts that generate every figure in the pa
 | `exp6_phase_diagram.py`        | Knowledge phase diagram in a coarse-grained double-well potential |
 | `exp7_bigram.py`               | Empirical validation on natural-language letter bigrams (real data) |
 | `exp8_am_vs_crossentropy.py`   | `A_M` versus log-loss along a recovery trajectory: what the observer-relative baseline adds over cross-entropy |
+| `exp9_sgd_recovery.py`         | Recovery scaling under a non-Bayesian learner: a tabular softmax model trained by SGD; `n*` is linear in the initial error depth `|A_M(0)|` (stochastic, seeded) |
 | `fig_epistemic_states.py`      | Schematic of the three epistemic states (knowledge / ignorance / negative knowledge) |
 | `fig_epistemic_profile.py`     | The epistemic state as a profile: two observers with identical average `A_M` (hence identical cross-entropy) but different state-resolved `A_M(i)`, one with localized negative knowledge |
 | `fig_decomposition_axis.py`    | Triple decomposition on the cross-entropy axis (`R_C` / `H_cross` / `H(Y)`): `I_ORI`, `A_M`, `I_Shannon` as three visible segments |
@@ -68,6 +69,7 @@ python exp5b_scaling_law.py
 python exp6_phase_diagram.py
 python exp7_bigram.py   # downloads a public-domain text at run time
 python exp8_am_vs_crossentropy.py
+python exp9_sgd_recovery.py   # stochastic (seeded); averages over random seeds
 python fig_epistemic_states.py
 python fig_epistemic_profile.py
 ```
@@ -84,6 +86,7 @@ Each script also prints the numerical results (information values, critical evid
 
 - **Deterministic (`exp1`–`exp6`).** Every result is an exact expectation over the stationary distribution of a fixed transition matrix. No random number generator is used, so output is identical across runs and platforms.
 - **Experiment 7 (real data).** `exp7_bigram.py` downloads a public-domain book from Project Gutenberg at run time and estimates the bigram statistics from it; if the download is unavailable it falls back to a short embedded passage. The numbers depend on the text, but the qualitative predictions — degeneracy at the transition-ignorant observer, and `A_M < 0` for the reversed-bigram observer — hold for any English text.
+- **Stochastic, seeded (`exp9`).** `exp9_sgd_recovery.py` trains an SGD learner on sampled data, so it uses a random number generator; it fixes explicit seeds and averages over 8 of them, so the reported means and the figure are reproducible across runs on the same platform (small seed-to-seed variation is shown as error bars).
 - **Self-contained.** Each script defines its own system and helper functions; none depends on the output of another.
 - **Console encoding.** A couple of scripts print Unicode (`✓`, `×`) and Chinese annotations. On Windows terminals set `PYTHONIOENCODING=utf-8` if you see an encoding error.
 

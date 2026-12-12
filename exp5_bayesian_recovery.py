@@ -287,7 +287,6 @@ ax2.legend(fontsize=9, loc='lower right')
 ax2.set_xlim(-5, 305)
 ax2.grid(True, alpha=0.3)
 
-plt.suptitle('Experiment 5: Recovery from Negative Knowledge', fontsize=15, fontweight='bold')
 plt.tight_layout()
 plt.savefig('exp5_bayesian_recovery.png', dpi=150, bbox_inches='tight')
 plt.savefig('exp5_bayesian_recovery.pdf', bbox_inches='tight')

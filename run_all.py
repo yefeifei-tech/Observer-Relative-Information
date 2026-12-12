@@ -25,6 +25,7 @@ SCRIPTS = [
     "exp6_phase_diagram.py",
     "exp7_bigram.py",
     "exp8_am_vs_crossentropy.py",
+    "exp9_sgd_recovery.py",
 ]
 
 env = dict(os.environ)

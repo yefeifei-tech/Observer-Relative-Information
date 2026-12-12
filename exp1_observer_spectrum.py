@@ -188,7 +188,7 @@ ax1.fill_between(alphas, I_shannon, I_CET_values,
 
 ax1.set_xlabel(r'Observer quality $\lambda$', fontsize=13)
 ax1.set_ylabel('Information (bits)', fontsize=13)
-ax1.set_title('Experiment 1: Observer Spectrum', fontsize=14, fontweight='bold')
+ax1.set_title(r'$I_{ORI}(\lambda)$ vs. $I_{Shannon}$', fontsize=14, fontweight='bold')
 ax1.legend(loc='upper right', fontsize=10)
 ax1.set_xlim(-0.55, 1.05)
 ax1.grid(True, alpha=0.3)

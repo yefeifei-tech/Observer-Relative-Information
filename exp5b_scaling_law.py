@@ -235,8 +235,6 @@ ax3.set_ylabel(r'Scaling constant $c$', fontsize=13)
 ax3.set_title(r'(c) $c$ grows with initial error depth', fontsize=12, fontweight='bold')
 ax3.grid(True, alpha=0.3)
 
-plt.suptitle(r'Recovery Scaling Law:  $n^* = \alpha \cdot c$',
-             fontsize=15, fontweight='bold')
 plt.tight_layout()
 plt.savefig('exp5b_scaling_law.png', dpi=150, bbox_inches='tight')
 plt.savefig('exp5b_scaling_law.pdf', bbox_inches='tight')
